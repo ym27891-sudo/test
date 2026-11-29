@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM عقاري (نسخة تجريبية)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2b2a26;--mut:#7d776a;--line:#e5dccb;--acc:#3f6b57;--acc2:#e8f0ea;--warn:#b5702c;--bad:#a8473f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;font-size:15px}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.logo{font-weight:700;font-size:18px}.logo small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
+.badge{background:#f3e6cc;color:#7a5a1d;border-radius:20px;padding:2px 10px;font-size:12px}
+nav{display:flex;gap:4px;margin-inline-start:12px}
+nav button{border:0;background:none;padding:8px 14px;border-radius:8px;font:inherit;color:var(--mut);cursor:pointer}
+nav button.on{background:var(--acc2);color:var(--acc);font-weight:600}
+nav button:disabled{opacity:.5;cursor:default}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer;color:var(--ink)}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+main{padding:20px 24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.kpi b{display:block;font-size:24px}.kpi span{color:var(--mut);font-size:13px}
+.bar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.bar input,.bar select,.f input,.f select,.f textarea{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.bar input{min-width:220px}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(250px,1fr);gap:12px;overflow-x:auto;padding-bottom:12px}
+.col{background:#efe8d9;border-radius:12px;padding:10px;min-height:300px}
+.col h3{margin:2px 4px 10px;font-size:14px;display:flex;justify-content:space-between}
+.col h3 span{color:var(--mut);font-weight:400}
+.col.over{outline:2px dashed var(--acc)}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:grab}
+.lead:hover{border-color:var(--acc)}
+.lead b{display:block}.lead small{color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px}
+.tag{border-radius:6px;padding:1px 8px;font-size:12px;background:var(--acc2);color:var(--acc)}
+.late{color:var(--bad)}.soon{color:var(--warn)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th,td{padding:10px 14px;text-align:start;border-bottom:1px solid var(--line)}th{background:#efe8d9;font-weight:600;font-size:13px}
+tr.c{cursor:pointer}tr.c:hover{background:#faf5ea}
+.drawer{position:fixed;inset:0 auto 0 0;width:min(440px,100%);background:var(--card);border-inline-end:1px solid var(--line);box-shadow:4px 0 24px #0002;transform:translateX(-105%);transition:.2s;overflow:auto;padding:20px;z-index:5}
+.drawer.on{transform:none}
+.shade{position:fixed;inset:0;background:#0003;display:none;z-index:4}.shade.on{display:block}
+.drawer h2{margin:0 0 4px}
+.sec{margin-top:18px}.sec h4{margin:0 0 8px;color:var(--mut);font-size:13px}
+.tl div{border-inline-start:2px solid var(--line);padding:0 12px 10px;margin-inline-start:6px;font-size:14px}
+.tl small{color:var(--mut);display:block}
+.f{display:grid;gap:10px}.f label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+.stages{display:flex;gap:6px;flex-wrap:wrap}.stages button{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
+.stages button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.foot{color:var(--mut);font-size:12px;text-align:center;padding:20px}
+
+body{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside.side{background:#2f4a3d;color:#e9efe9;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.side .brand{font-weight:700;font-size:18px;padding:6px 10px 2px;color:#fff}.side .brand small{display:block;font-weight:400;font-size:12px;color:#b9cbbf}
+.side .grp{font-size:11px;color:#9db3a5;margin:18px 10px 6px}
+.side a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;color:#dbe6de;text-decoration:none;cursor:pointer;font-size:14px}
+.side a:hover{background:#3b5a4a}.side a.on{background:#f6f1e7;color:#2f4a3d;font-weight:600}
+.side a.soon{opacity:.55}.side svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.side .n{margin-inline-start:auto;background:#d9a441;color:#2b2a26;border-radius:10px;font-size:11px;padding:0 7px}
+.wrap{min-width:0}
+header{position:sticky;top:0;z-index:3}
+h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 18px}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h3{margin:0 0 12px;font-size:15px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:160px;padding-top:8px}
+.bars div{flex:1;text-align:center;font-size:12px;color:var(--mut);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:var(--acc);border-radius:6px 6px 0 0;opacity:.85}
+.hb{margin-bottom:10px;font-size:13px}.hb .t{display:flex;justify-content:space-between;margin-bottom:3px}.hb .r{height:8px;background:#efe8d9;border-radius:6px}.hb .r i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.task{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.task:last-child{border:0}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.unit .ph{height:110px;background:linear-gradient(135deg,#d8e3d6,#efe6d2);position:relative}
+.unit .ph:after{content:"";position:absolute;inset:30px 60px;border:2px solid #fff8;border-radius:6px}
+.unit .b{padding:12px}.unit b{display:block}.unit .st{font-size:12px;border-radius:6px;padding:1px 8px}
+.st.av{background:var(--acc2);color:var(--acc)}.st.rs{background:#f6e6c8;color:#8a5a14}.st.sd{background:#eadad7;color:var(--bad)}
+.wa{display:grid;grid-template-columns:300px 1fr 280px;gap:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;height:540px}
+.wa>div{overflow:auto}.wa .lst{border-inline-end:1px solid var(--line)}.wa .inf{border-inline-start:1px solid var(--line);padding:16px}
+.conv{padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}.conv.on{background:var(--acc2)}.conv small{color:var(--mut);display:block}
+.chat{display:flex;flex-direction:column;background:#efe8d9}.chat .msgs{flex:1;padding:16px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.m{max-width:70%;padding:8px 12px;border-radius:12px;background:var(--card);font-size:14px;align-self:flex-start}.m.me{background:#d6e6da;align-self:flex-end}.m small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+.chat .in{display:flex;gap:8px;padding:10px;background:var(--card);border-top:1px solid var(--line)}.chat .in input{flex:1;font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px}
+.win{background:#f6e6c8;color:#8a5a14;border-radius:8px;padding:6px 10px;font-size:12px;margin-bottom:12px}
+.fmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.fmap .panel h3{display:flex;justify-content:space-between}.fmap li{margin:6px 0;font-size:14px}.fmap ul{margin:0;padding-inline-start:18px}
+.ph1{color:var(--acc);font-size:12px;font-weight:600}.ph2{color:var(--warn);font-size:12px;font-weight:600}.ph3{color:var(--mut);font-size:12px;font-weight:600}
+.srcrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.ok{color:var(--acc)}
+@media(max-width:900px){body{grid-template-columns:1fr}aside.side{height:auto;position:static}.grid2,.grid3,.wa{grid-template-columns:1fr}.wa{height:auto}}
+</style>
+</head>
+<body>
+<aside class="side" id="side"></aside>
+<div class="wrap"><div id="page"></div></div>
+<div class="shade" id="shade" onclick="closeD()"></div>
+<aside class="drawer" id="drawer"></aside>
+<script>
+const STAGES=[["new","جديد"],["contacted","تم التواصل"],["visit","معاينة"],["negotiation","تفاوض"],["won","تم البيع"],["lost","خسارة"]];
+const SOURCES=["فيسبوك","واتساب","إنستجرام","موقع","ترشيح","اتصال مباشر"];
+const AGENTS=["منى","كريم","هالة","عمر"];
+const today=()=>new Date(new Date().toDateString());
+const dd=n=>{const d=today();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const sn=k=>STAGES.find(s=>s[0]==k)[1];
+function demo(){
+ const L=[
+ ["أحمد سمير","0100 111 2201","شقة 3 غرف التجمع","new","فيسبوك","منى",3200000,1],
+ ["نهى عادل","0111 222 3302","دوبلكس الشيخ زايد","new","إنستجرام","كريم",5800000,0],
+ ["محمود فؤاد","0122 333 4403","شقة استثمار 6 أكتوبر","contacted","واتساب","هالة",1900000,-1],
+ ["سارة إبراهيم","0155 444 5504","فيلا العاصمة الإدارية","contacted","موقع","عمر",9500000,2],
+ ["ياسر حسن","0100 555 6605","شقة 2 غرفة المعادي","visit","ترشيح","منى",2700000,1],
+ ["دينا مصطفى","0111 666 7706","محل تجاري مدينة نصر","visit","فيسبوك","كريم",4100000,-2],
+ ["خالد عبد الله","0122 777 8807","شقة 3 غرف الشروق","negotiation","اتصال مباشر","هالة",3000000,0],
+ ["مريم طارق","0155 888 9908","شقة فاخرة الزمالك","negotiation","ترشيح","عمر",12000000,4],
+ ["إسلام رمضان","0100 999 1109","استوديو التجمع","won","واتساب","منى",1500000,null],
+ ["هبة سعيد","0111 123 4410","شقة 4 غرف الرحاب","lost","فيسبوك","كريم",3600000,null],
+ ["وليد جمال","0122 234 5511","شقة 3 غرف حدائق أكتوبر","new","فيسبوك","هالة",2400000,0],
+ ["رنا ماهر","0155 345 6612","مكتب إداري العاصمة","contacted","موقع","عمر",3300000,5]];
+ return L.map((r,i)=>({id:i+1,name:r[0],phone:r[1],interest:r[2],stage:r[3],source:r[4],agent:r[5],budget:r[6],next:r[7]==null?"":dd(r[7]),
+  log:[{t:dd(-6+i%4),x:"وصل العميل من "+r[4]}].concat(r[3]!="new"?[{t:dd(-3),x:"مكالمة أولى، العميل مهتم"}]:[])}));
+}
+let D=JSON.parse(localStorage.getItem("crm_demo_v1")||"null")||demo();
+const save=()=>localStorage.setItem("crm_demo_v1",JSON.stringify(D));
+let cur=null;
+const fmt=n=>new Intl.NumberFormat("ar-EG").format(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function nextCls(d){if(!d)return["","بدون موعد"];const diff=Math.round((new Date(d)-today())/864e5);
+ return diff<0?["late","متأخر "+fmt(-diff)+" يوم"]:diff==0?["soon","متابعة اليوم"]:["","بعد "+fmt(diff)+" يوم"]}
+
+const ic={dash:'<path d="M3 12l9-8 9 8M5 10v10h14V10"/>',pipe:'<path d="M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',unit:'<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/>',wa:'<path d="M4 20l1.5-4A8 8 0 1112 20a8 8 0 01-3.5-.8z"/>',meta:'<path d="M4 17l5-6 4 4 7-9M16 6h4v4"/>',task:'<path d="M5 12l4 4 10-10"/>',rep:'<path d="M5 20V10M12 20V4M19 20v-7"/>',team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M17 11a3 3 0 100-6M21 20c0-2-1.5-3.5-4-4"/>',set:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14M15 6v14"/>'};
+const NAV=[["العمل اليومي",[["dash","dash","لوحة التحكم"],["pipeline","pipe","مسار العملاء"],["leads","list","قائمة العملاء"],["tasks","task","المهام والمتابعات",1]]],
+["المخزون",[["units","unit","الوحدات"]]],
+["التواصل",[["wa","wa","واتساب","٣"],["meta","meta","إعلانات ميتا"]]],
+["الإدارة",[["reports","rep","التقارير"],["team","team","الفريق والصلاحيات",1],["settings","set","الإعدادات",1],["map","map","خريطة المنصة"]]]];
+function sidebar(r){return `<div class="brand">CRM عقاري<small>اسم مؤقت</small></div>`+NAV.map(g=>`<div class="grp">${g[0]}</div>`+g[1].map(i=>`<a class="${r==i[0]?"on":""} ${i[3]===1?"soon":""}" ${i[3]===1?"":`href="#${i[0]}"`}><svg viewBox="0 0 24 24">${ic[i[1]]}</svg>${i[2]}${i[3]===1?'<span class="n" style="background:#4d6b5b;color:#cfe0d5">قريبًا</span>':(i[3]?`<span class="n">${i[3]}</span>`:"")}</a>`).join("")).join("")}
+function hdr(t,sub,btn){return `<header><div><b>${t}</b></div><span class="badge">نسخة تجريبية: بيانات وهمية فقط</span><div class="sp"></div>${btn||""}<button class="btn pri" onclick="openNew()">عميل جديد</button></header>`}
+function filtered(){const q=(document.getElementById("q")||{value:""}).value.trim(),s=(document.getElementById("fs")||{value:""}).value,a=(document.getElementById("fa")||{value:""}).value;
+ return D.filter(l=>(!q||l.name.includes(q)||l.phone.replace(/\s/g,"").includes(q.replace(/\s/g,"")))&&(!s||l.source==s)&&(!a||l.agent==a))}
+function kp(L){const open=L.filter(l=>!["won","lost"].includes(l.stage));const late=open.filter(l=>l.next&&new Date(l.next)<today()).length;const won=L.filter(l=>l.stage=="won").length,closed=won+L.filter(l=>l.stage=="lost").length;const val=open.reduce((a,l)=>a+l.budget,0);
+ return `<div class="kpis">`+[[fmt(L.length),"إجمالي العملاء"],[fmt(open.length),"عملاء مفتوحين"],[fmt(late),"متابعات متأخرة"],[fmt(Math.round(val/1e6))+" مليون","قيمة المسار المفتوح"],[closed?fmt(Math.round(won/closed*100))+"%":"-","نسبة النجاح"]].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join("")+`</div>`}
+function card(l){const n=nextCls(l.next);return `<div class="lead" draggable="true" ondragstart="drag(event,${l.id})" onclick="location.hash='pipeline/${l.id}'"><b>${esc(l.name)}</b><small>${esc(l.interest)}</small><div class="row"><span class="tag">${esc(l.source)}</span><span>${fmt(l.budget/1e6)} م</span></div><div class="row"><small>${esc(l.agent)}</small><small class="${n[0]}">${n[1]}</small></div></div>`}
+function bar_(){return `<div class="bar"><input id="q" placeholder="بحث بالاسم أو الرقم" oninput="rerender()"><select id="fs" onchange="rerender()"><option value="">كل المصادر</option>${SOURCES.map(s=>`<option>${s}</option>`).join("")}</select><select id="fa" onchange="rerender()"><option value="">كل المسؤولين</option>${AGENTS.map(s=>`<option>${s}</option>`).join("")}</select><button class="btn" onclick="resetDemo()">إعادة البيانات التجريبية</button></div>`}
+function pipeBody(L){return `<div class="board">`+STAGES.map(s=>{const c=L.filter(l=>l.stage==s[0]);return `<div class="col" ondragover="ov(event)" ondragleave="this.classList.remove('over')" ondrop="drop(event,'${s[0]}')"><h3>${s[1]}<span>${fmt(c.length)}</span></h3>${c.map(card).join("")}</div>`}).join("")+`</div>`}
+function listBody(L){return `<table><tr><th>الاسم</th><th>الهاتف</th><th>الاهتمام</th><th>المرحلة</th><th>المصدر</th><th>المسؤول</th><th>المتابعة</th></tr>`+L.map(l=>{const n=nextCls(l.next);return `<tr class="c" onclick="location.hash='leads/${l.id}'"><td>${esc(l.name)}</td><td>${esc(l.phone)}</td><td>${esc(l.interest)}</td><td>${sn(l.stage)}</td><td>${esc(l.source)}</td><td>${esc(l.agent)}</td><td class="${n[0]}">${n[1]}</td></tr>`}).join("")+`</table>`}
+function hbars(items){const m=Math.max(...items.map(i=>i[1]));return items.map(i=>`<div class="hb"><div class="t"><span>${i[0]}</span><b>${fmt(i[1])}${i[2]||""}</b></div><div class="r"><i style="width:${i[1]/m*100}%"></i></div></div>`).join("")}
+function cols(arr){const m=Math.max(...arr.map(a=>a[1]));return `<div class="bars">`+arr.map(a=>`<div><span>${fmt(a[1])}</span><i style="height:${a[1]/m*120}px"></i>${a[0]}</div>`).join("")+`</div>`}
+const P={
+dash(){const L=D;const todo=L.filter(l=>l.next&&!["won","lost"].includes(l.stage)).sort((a,b)=>a.next.localeCompare(b.next)).slice(0,6);
+ return hdr("لوحة التحكم")+`<main><h1>صباح الخير</h1><p class="sub">ملخص اليوم لفريق المبيعات</p>${kp(L)}<div class="grid2"><div class="panel"><h3>عملاء جدد خلال الأسبوع</h3>${cols([["سبت",6],["أحد",9],["اثنين",7],["ثلاثاء",12],["أربعاء",10],["خميس",14],["جمعة",5]])}</div><div class="panel"><h3>مصادر العملاء</h3>${hbars(SOURCES.map(s=>[s,L.filter(l=>l.source==s).length+2]))}</div></div><div class="grid2" style="margin-top:14px"><div class="panel"><h3>متابعات اليوم والمتأخرة</h3>${todo.map(l=>{const n=nextCls(l.next);return `<div class="task"><span>${esc(l.name)} <small style="color:var(--mut)">${esc(l.interest)}</small></span><span class="${n[0]}">${n[1]}</span></div>`}).join("")}</div><div class="panel"><h3>ترتيب الفريق هذا الشهر</h3>${hbars(AGENTS.map((a,i)=>[a,[9,7,6,4][i]," صفقة"]))}</div></div></main>`},
+pipeline(){const L=filtered();return hdr("مسار العملاء")+`<main><h1>مسار العملاء</h1><p class="sub">اسحب العميل بين المراحل. اضغط على العميل لفتح ملفه</p>${kp(L)}${bar_()}${pipeBody(L)}</main>`},
+leads(){const L=filtered();return hdr("قائمة العملاء")+`<main><h1>قائمة العملاء</h1><p class="sub">كل العملاء في جدول واحد مع بحث وفلاتر</p>${bar_()}${listBody(L)}</main>`},
+units(){const U=[["برج النخيل، دور 5","شقة 3 غرف، 165 م","3.2 مليون","av"],["برج النخيل، دور 8","شقة 2 غرف، 120 م","2.4 مليون","rs"],["كمبوند الياسمين","دوبلكس، 240 م","5.8 مليون","av"],["كمبوند الياسمين","فيلا مستقلة، 420 م","9.5 مليون","av"],["برج الندى، دور 3","استوديو، 70 م","1.5 مليون","sd"],["مول الأمل","محل تجاري، 60 م","4.1 مليون","rs"],["برج الندى، دور 11","شقة 3 غرف، 155 م","3.0 مليون","av"],["العاصمة بيزنس","مكتب إداري، 110 م","3.3 مليون","av"]];const nm={av:"متاحة",rs:"محجوزة",sd:"مباعة"};
+ return hdr("الوحدات")+`<main><h1>الوحدات</h1><p class="sub">المخزون مع الصور والموقع وحالة الحجز. إرسال تفاصيل الوحدة للعميل بضغطة</p><div class="bar"><input placeholder="بحث بالمشروع أو النوع"><select><option>كل الحالات</option><option>متاحة</option><option>محجوزة</option><option>مباعة</option></select><select><option>كل المشاريع</option></select></div><div class="units">`+U.map(u=>`<div class="unit"><div class="ph"></div><div class="b"><b>${u[0]}</b><div style="color:var(--mut);font-size:13px;margin:2px 0 8px">${u[1]}</div><div class="row"><b>${u[2]}</b><span class="st ${u[3]}">${nm[u[3]]}</span></div><div class="row" style="margin-top:10px"><button class="btn" style="padding:4px 10px;font-size:13px">إرسال لعميل</button><button class="btn" style="padding:4px 10px;font-size:13px">الموقع</button></div></div></div>`).join("")+`</div></main>`},
+wa(){const C=[["أحمد سمير","هل الشقة لسه متاحة؟","10:42",2],["نهى عادل","ممكن أشوف الدوبلكس الخميس","10:15",1],["محمود فؤاد","تمام، هبعتلك الأوراق","أمس",0],["سارة إبراهيم","شكرًا ليك","أمس",0],["ياسر حسن","السعر نهائي؟","السبت",0]];
+ return hdr("واتساب")+`<main><h1>صندوق واتساب المشترك</h1><p class="sub">كل محادثات الفريق على رقم الشركة، وكل محادثة مربوطة بملف العميل</p><div class="wa"><div class="lst">${C.map((c,i)=>`<div class="conv ${i==0?"on":""}"><div class="row" style="margin:0"><b>${c[0]}</b><small>${c[2]}</small></div><small>${c[1]}</small></div>`).join("")}</div><div class="chat"><div class="msgs"><div class="m">السلام عليكم، أنا شفت إعلانكم على فيسبوك عن شقة التجمع<small>10:38</small></div><div class="m me">أهلًا بحضرتك أستاذ أحمد، معاك منى من فريق المبيعات. الشقة 165 متر ودور خامس<small>10:40</small></div><div class="m">هل الشقة لسه متاحة؟<small>10:42</small></div><div class="m me">أيوه متاحة. تحب أبعتلك الصور وخطة السداد؟<small>10:43</small></div></div><div class="in"><input placeholder="اكتب رسالة"><button class="btn">مرفق</button><button class="btn pri">إرسال</button></div></div><div class="inf"><div class="win">نافذة الرد المفتوحة: باقي 21 ساعة</div><b>أحمد سمير</b><div style="color:var(--mut);font-size:13px;margin:2px 0 12px">0100 111 2201</div><div class="row"><span>المرحلة</span><span class="tag">جديد</span></div><div class="row"><span>المصدر</span><span>فيسبوك</span></div><div class="row"><span>المسؤول</span><span>منى</span></div><div class="row"><span>الميزانية</span><span>3.2 مليون</span></div><div class="sec"><h4>ردود جاهزة</h4><div class="stages"><button>الأسعار</button><button>موعد معاينة</button><button>الموقع</button></div></div></div></div></main>`},
+meta(){return hdr("إعلانات ميتا")+`<main><h1>ربط إعلانات فيسبوك وإنستجرام</h1><p class="sub">العميل اللي يسجل في الإعلان يدخل المسار فورًا، بدون تكرار، ويتوزع على المندوبين</p><div class="grid2"><div class="panel"><h3>الحملات المرتبطة</h3>`+[["إطلاق كمبوند الياسمين","فيسبوك",48],["شقق التجمع الخامس","إنستجرام",31],["مكاتب العاصمة","فيسبوك",12]].map(c=>`<div class="srcrow"><span><b>${c[0]}</b> <small style="color:var(--mut)">${c[1]}</small></span><span><b>${fmt(c[2])}</b> عميل <span class="ok">متصل</span></span></div>`).join("")+`</div><div class="panel"><h3>قواعد التوزيع</h3><div class="srcrow"><span>توزيع بالتناوب</span><span class="ok">مفعل</span></div><div class="srcrow"><span>منع التكرار بالرقم</span><span class="ok">مفعل</span></div><div class="srcrow"><span>تنبيه لو لم يتم الرد خلال 15 دقيقة</span><span class="ok">مفعل</span></div></div></div></main>`},
+reports(){return hdr("التقارير")+`<main><h1>التقارير</h1><p class="sub">أداء المبيعات والحملات والفريق</p>${kp(D)}<div class="grid2"><div class="panel"><h3>الصفقات الشهرية</h3>${cols([["يوليو",8],["أغسطس",11],["سبتمبر",9],["أكتوبر",14],["نوفمبر",17]])}</div><div class="panel"><h3>قمع المبيعات</h3>${hbars([["عملاء جدد",120],["تم التواصل",86],["معاينة",41],["تفاوض",22],["تم البيع",13]])}</div></div><div class="grid2" style="margin-top:14px"><div class="panel"><h3>أداء الحملات</h3><table><tr><th>الحملة</th><th>عملاء</th><th>تكلفة العميل</th><th>مبيعات</th></tr><tr><td>الياسمين</td><td>48</td><td>${fmt(95)} ج</td><td>${fmt(5)}</td></tr><tr><td>التجمع الخامس</td><td>31</td><td>${fmt(120)} ج</td><td>${fmt(3)}</td></tr><tr><td>العاصمة</td><td>12</td><td>${fmt(210)} ج</td><td>${fmt(1)}</td></tr></table></div><div class="panel"><h3>أداء المندوبين</h3>${hbars(AGENTS.map((a,i)=>[a,[9,7,6,4][i]," صفقة"]))}</div></div></main>`},
+map(){const F=[["العمل اليومي",["لوحة التحكم|1","مسار العملاء|1","قائمة العملاء|1","المهام والمتابعات|2","تذكيرات تلقائية|2"]],["المخزون",["الوحدات والمشاريع|1","صور وخريطة|1","حالة الحجز|2","خطط السداد|3"]],["التواصل",["صندوق واتساب مشترك|2","ردود جاهزة|2","إعلانات ميتا|2","رسائل ماسنجر وإنستجرام|3"]],["التوزيع والفريق",["توزيع العملاء بالتناوب|2","الفريق والصلاحيات|2","العمولات|3"]],["الذكاء الاصطناعي",["مساعد رد عربي|3","تأهيل العملاء تلقائيًا|3"]],["التقارير",["قمع المبيعات|1","أداء الحملات|2","أداء المندوبين|2"]]];
+ return hdr("خريطة المنصة")+`<main><h1>خريطة المنصة</h1><p class="sub">أين تقع كل ميزة، ومتى تُبنى. المرحلة 1 هي الأساس</p><div class="fmap">`+F.map(g=>`<div class="panel"><h3>${g[0]}</h3><ul>`+g[1].map(x=>{const[a,b]=x.split("|");return `<li>${a} <span class="ph${b}">المرحلة ${fmt(b)}</span></li>`}).join("")+`</ul></div>`).join("")+`</div></main>`}};
+let dragId=null;
+function drag(e,id){dragId=id;e.dataTransfer.setData("text/plain",id)}
+function ov(e){e.preventDefault();e.currentTarget.classList.add("over")}
+function drop(e,st){e.preventDefault();const l=D.find(x=>x.id==dragId);if(l&&l.stage!=st){move(l,st)}rerender()}
+function move(l,st){l.stage=st;l.log.push({t:dd(0),x:"نقل إلى مرحلة: "+sn(st)});if(st=="won"||st=="lost")l.next="";save()}
+function closeD(){const p=location.hash.slice(1).split("/")[0]||"dash";location.hash=p}
+function drawerRender(){const l=cur;const wa="https://wa.me/20"+l.phone.replace(/\D/g,"").replace(/^0/,"");
+ drawerEl.innerHTML=`<button class="btn" onclick="closeD()" style="float:left">إغلاق</button><h2>${esc(l.name)}</h2><div style="color:var(--mut)">${esc(l.phone)} | ${esc(l.interest)}</div>
+ <div class="sec"><h4>المرحلة</h4><div class="stages">${STAGES.map(s=>`<button class="${s[0]==l.stage?"on":""}" onclick="setStage('${s[0]}')">${s[1]}</button>`).join("")}</div></div>
+ <div class="sec"><div class="row"><span>الميزانية</span><b>${fmt(l.budget)} ج</b></div><div class="row"><span>المصدر</span><span class="tag">${esc(l.source)}</span></div></div>
+ <div class="sec f"><label>موعد المتابعة القادمة<input type="date" value="${l.next}" onchange="cur.next=this.value;save();rerender();drawerRender()"></label>
+ <label>المسؤول<select onchange="cur.agent=this.value;save();rerender()">${AGENTS.map(a=>`<option ${a==l.agent?"selected":""}>${a}</option>`).join("")}</select></label>
+ <div style="display:flex;gap:8px"><a class="btn" href="tel:${esc(l.phone)}" style="text-decoration:none">اتصال</a><a class="btn" target="_blank" href="${wa}" style="text-decoration:none">واتساب</a></div></div>
+ <div class="sec f"><h4>إضافة ملاحظة</h4><textarea id="nt" rows="2" placeholder="مثلًا: طلب معاينة يوم الخميس"></textarea><button class="btn pri" onclick="addNote()">حفظ الملاحظة</button></div>
+ <div class="sec"><h4>السجل</h4><div class="tl">${l.log.slice().reverse().map(x=>`<div><small>${x.t}</small>${esc(x.x)}</div>`).join("")}</div></div>`}
+function setStage(s){move(cur,s);rerender();drawerRender()}
+function addNote(){const v=document.getElementById("nt").value.trim();if(!v)return;cur.log.push({t:dd(0),x:v});save();drawerRender()}
+function openNew(){drawerEl.innerHTML=`<button class="btn" onclick="closeD()" style="float:left">إلغاء</button><h2>عميل جديد</h2><div class="sec f">
+ <label>الاسم<input id="nn"></label><label>الهاتف<input id="np"></label><label>الاهتمام<input id="ni" placeholder="مثلًا: شقة 3 غرف التجمع"></label>
+ <label>الميزانية (جنيه)<input id="nb" type="number"></label><label>المصدر<select id="ns">${SOURCES.map(s=>`<option>${s}</option>`).join("")}</select></label>
+ <label>المسؤول<select id="na">${AGENTS.map(s=>`<option>${s}</option>`).join("")}</select></label><button class="btn pri" onclick="addLead()">إضافة</button></div>`;
+ drawerEl.classList.add("on");shadeEl.classList.add("on")}
+function addLead(){const n=nn.value.trim();if(!n)return;D.push({id:Math.max(0,...D.map(x=>x.id))+1,name:n,phone:np.value||"-",interest:ni.value||"-",stage:"new",source:ns.value,agent:na.value,budget:+nb.value||0,next:dd(0),log:[{t:dd(0),x:"تمت الإضافة يدويًا"}]});save();closeD();rerender()}
+function resetDemo(){D=demo();save();rerender()}
+const drawerEl=document.getElementById("drawer"),shadeEl=document.getElementById("shade"),pageEl=document.getElementById("page"),sideEl=document.getElementById("side");
+let lastRoute="";
+function rerender(){const keep={q:(document.getElementById("q")||{}).value,fs:(document.getElementById("fs")||{}).value,fa:(document.getElementById("fa")||{}).value};route(true,keep)}
+function route(force,keep){const h=location.hash.slice(1)||"dash";const[r,id]=h.split("/");const rr=P[r]?r:"dash";
+ if(force||lastRoute!=rr){sideEl.innerHTML=sidebar(rr);
+  pageEl.innerHTML=P[rr]();if(keep){for(const k in keep){const e=document.getElementById(k);if(e&&keep[k])e.value=keep[k]}if(keep.q||keep.fs||keep.fa){const L=filtered();const b=pageEl.querySelector(rr=="pipeline"?".board":"table");if(b)b.outerHTML=rr=="pipeline"?pipeBody(L):listBody(L)}}lastRoute=rr}
+ if(id&&D.find(l=>l.id==id)){cur=D.find(l=>l.id==id);drawerRender();drawerEl.classList.add("on");shadeEl.classList.add("on")}else{drawerEl.classList.remove("on");shadeEl.classList.remove("on")}}
+window.addEventListener("hashchange",()=>{route(false)});
+route(true);
+</script>
+</body>
+</html>
